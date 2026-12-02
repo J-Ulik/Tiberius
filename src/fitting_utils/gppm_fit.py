@@ -9,10 +9,10 @@ import argparse
 from scipy.interpolate import UnivariateSpline as US
 
 from global_utils import parseInput
-from Tiberius.src.fitting_utils import mcmc_utils as mc
-from Tiberius.src.fitting_utils import TransitModelGPPM as tmgp
-from Tiberius.src.fitting_utils import parametric_fitting_functions as pf
-from Tiberius.src.fitting_utils import plotting_utils as pu
+from fitting_utils import mcmc_utils as mc
+from fitting_utils import TransitModelGPPM as tmgp
+from fitting_utils import parametric_fitting_functions as pf
+from fitting_utils import plotting_utils as pu
 
 
 parser = argparse.ArgumentParser(description='Run fit to a single light curve that is either a wavelength-binned or white light curve. This makes use of the TransitModelGPPM class, which fits the red noise as a GP + parametric model.')
@@ -22,8 +22,8 @@ args = parser.parse_args()
 
 
 ### Load in parameter file
-
-input_dict = parseInput('fitting_input.txt')
+reductionNo = input("Enter reduction number: ")
+input_dict = parseInput(f'../../../data/reduction{reductionNo}/fitting_input.txt')
 
 white_light_fit = bool(int(input_dict['white_light_fit']))
 

@@ -263,7 +263,7 @@ class TransitModelGPPM(object):
         self.batman_params.u = gamma                #limb darkening coefficients [u1, u2]
 
         if time is not None:
-            if np.any(time != self.time_array): # optionally recalculating batman model if the time array has changed
+            if len(time) != len(self.time_array) or np.any(time != self.time_array): # optionally recalculating batman model if the time array has changed
                 self.batman_model = batman.TransitModel(self.batman_params, time, nthreads=1)
 
         transitShape = self.batman_model.light_curve(self.batman_params)

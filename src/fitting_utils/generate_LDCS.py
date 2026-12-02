@@ -1,7 +1,7 @@
 #### Author of this code: James Kirk
 #### Contact: jameskirk@live.co.uk
 
-# from ldtk import LDPSetCreator, BoxcarFilter
+from ldtk import LDPSetCreator, BoxcarFilter
 import pickle
 import numpy as np
 import argparse
@@ -365,7 +365,7 @@ def smooth_ld(w,u,ue):
 
     return smoothed_u,smoothed_ue
 
-tab = open('LD_coefficients.txt','w')
+tab = open(f'../../../data/reduction{reductionNo}/LD_coefficients.txt','w')
 tab.write('# Teff = %d +/- %.2f K ; log(g) = %.2f +/- %.2f ; FeH = %.2f +/- %.2f ; u error inflation factor = %.1f \n'%(Teff,Teff_err,logg_star,logg_star_err,FeH,FeH_err,error_inflation))
 tab.write('# %s law used \n'%(args.ld_law))
 if args.use_exotic:
