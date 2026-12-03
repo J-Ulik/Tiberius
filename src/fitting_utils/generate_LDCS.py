@@ -289,7 +289,7 @@ def replace_negatives_with_median(arr):
             elif right is not None:
                 arr[i] = right
             else:
-                raise ValueError("No non-negative values found in array")
+                raise ValueError("No non-negative values found in array: ", arr)
 
     print("%d negative LD coefficients replaced"%nreplacements)
 
