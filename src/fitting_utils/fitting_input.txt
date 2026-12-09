@@ -6,12 +6,12 @@
 ### INPUT FILES
 
 # Critical inputs
-time_file = /data2/ju126/data/reduction02/pickled_objects/time_norm.pickle # a path that points to a pickled numpy array of times.
-flux_file = /data2/ju126/data/reduction02/pickled_objects/wb/10_pixel_bins/wb_fluxes.pickle	#  a path that points to a pickled numpy array of fluxes. If this is for a white light curve it should have shape (1,). Otherwise for wavelength-binned fits, it should have shape = (nbins,nfluxes)
-error_file = /data2/ju126/data/reduction02/pickled_objects/wb/10_pixel_bins/wb_errors.pickle #  a path that points to a pickled numpy array of fluxes. If this is for a white light curve it should have shape (1,). Otherwise for wavelength-binned fits, it should have shape = (nbins,nfluxes)
+time_file = /data2/ju126/data/reduction02a/pickled_objects/time_norm.pickle # a path that points to a pickled numpy array of times.
+flux_file = /data2/ju126/data/reduction02a/pickled_objects/wb/50_resolution_bins/wb_fluxes.pickle	#  a path that points to a pickled numpy array of fluxes. If this is for a white light curve it should have shape (1,). Otherwise for wavelength-binned fits, it should have shape = (nbins,nfluxes)
+error_file = /data2/ju126/data/reduction02a/pickled_objects/wb/50_resolution_bins/wb_errors.pickle #  a path that points to a pickled numpy array of fluxes. If this is for a white light curve it should have shape (1,). Otherwise for wavelength-binned fits, it should have shape = (nbins,nfluxes)
 
 # Ancillary inputs for detrending
-model_input_files = /data2/ju126/data/reduction02/pickled_objects/time_norm.pickle # paths that point to an arbitrary number of pickled arrays of detrending inputs. Each path needs to be separated by a comma, e.g.: "time.pickle,background.pickle,x.pickle,..."
+model_input_files = /data2/ju126/data/reduction02a/pickled_objects/time_norm.pickle # paths that point to an arbitrary number of pickled arrays of detrending inputs. Each path needs to be separated by a comma, e.g.: "time.pickle,background.pickle,x.pickle,..."
 
 
 ### SYSTEM PARAMETERS
@@ -63,8 +63,8 @@ Teq = 2489 # Southworth+16 equilibrium temperature of planet in K
 
 ### LIMB DARKENING; including whether we want priors and the parameters of the host star
 
-wvl_centres = /data2/ju126/data/reduction02/pickled_objects/wb/10_pixel_bins/wb_bin_centres.pickle	# either a single number (in case of white light curve) OR a pickled numpy array of wavlength bin centres. This is used by generate_generate_LDCS.py
-wvl_bin_full_width = /data2/ju126/data/reduction02/pickled_objects/wb/10_pixel_bins/wb_full_widths.pickle	# either a single number (in case of white light curve) OR a pickled numpy array of wavlength bin centres. This is used by generate_generate_LDCS.py. This is the FULL WIDTH of the bin NOT the width/2.
+wvl_centres = /data2/ju126/data/reduction02a/pickled_objects/wb/50_resolution_bins/wb_bin_centres.pickle	# either a single number (in case of white light curve) OR a pickled numpy array of wavlength bin centres. This is used by generate_generate_LDCS.py
+wvl_bin_full_width = /data2/ju126/data/reduction02a/pickled_objects/wb/50_resolution_bins/wb_full_widths.pickle	# either a single number (in case of white light curve) OR a pickled numpy array of wavlength bin centres. This is used by generate_generate_LDCS.py. This is the FULL WIDTH of the bin NOT the width/2.
 
 
 ld_prior = 0 	# Do we want to place Gaussian priors on the limb darkening coefficients? Set to 1 (on) or 0 (off).
