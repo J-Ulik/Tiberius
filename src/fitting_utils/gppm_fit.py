@@ -23,7 +23,7 @@ args = parser.parse_args()
 
 ### Load in parameter file
 #reductionNo = input("Enter reduction number: ")
-input_dict = parseInput(f'../../../data/reduction02/fitting_input.txt')
+input_dict = parseInput(f'fitting_input.txt')
 
 white_light_fit = bool(int(input_dict['white_light_fit']))
 
@@ -820,6 +820,7 @@ if use_typeII:
     else:
         raise SystemExit
 
+print(nstep)
 if nstep != 0:
     if not prod_only:
         # Run burn-in

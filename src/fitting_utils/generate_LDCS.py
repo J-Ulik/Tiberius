@@ -33,8 +33,8 @@ if args.use_exotic:
 
 
 # Load in conrolling parameter file
-reductionNo = input("Enter reduction number: ")
-input_dict = parseInput(f'../../../data/reduction{reductionNo}/fitting_input.txt')
+#reductionNo = input("Enter reduction number: ")
+input_dict = parseInput(f'fitting_input.txt')
 
 # Define whether the coefficients are for the white light curve, in which case we're dealing with a single passband.
 white_light_fit = bool(int(input_dict['white_light_fit']))
