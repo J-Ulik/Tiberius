@@ -25,7 +25,7 @@ if args.use_exotic:
     ld_model_dimensionality = args.ld_model_dimensionality
 
     # Path to the installed data.
-    ld_data_path = '/Users/james/python/ExoTiC-LD_data'
+    ld_data_path = '/data2/ju126/exotic_ld_data'
 
     # instrument, see https://exotic-ld.readthedocs.io/en/latest/views/supported_instruments.html for full list of supported instruments
     instrument_mode = args.instrument
@@ -365,7 +365,7 @@ def smooth_ld(w,u,ue):
 
     return smoothed_u,smoothed_ue
 
-tab = open(f'../../../data/reduction{reductionNo}/LD_coefficients.txt','w')
+tab = open(f'LD_coefficients.txt','w')
 tab.write('# Teff = %d +/- %.2f K ; log(g) = %.2f +/- %.2f ; FeH = %.2f +/- %.2f ; u error inflation factor = %.1f \n'%(Teff,Teff_err,logg_star,logg_star_err,FeH,FeH_err,error_inflation))
 tab.write('# %s law used \n'%(args.ld_law))
 if args.use_exotic:

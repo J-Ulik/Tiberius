@@ -23,14 +23,15 @@ period = 0.925545386		# Kokori+23 the orbital period of the planet in days.
 period_prior = fixed # the prior to be placed on the period, if a fit parameter. If period is fixed, set this to 'fixed'. If this is set to a float, then the float defines the std dev of a Gaussian prior, with the mean set by the above 'period' parameter.
 
 #inclination = 89.22 # Barros+22 the inclination of the planet's orbit in degrees. If this is a white light curve fit, this parameter is fitted for otherwise it is held fixed.
-inclination = 84.454245 # From WL fit
+inclination = 85.068504 # From WL fit
 inclination_prior =  	# the prior to be placed on the inclination, if a fit parameter. If inclination is fixed, set this to 'fixed'. If left blank, a wide uniform prior is used. If inclination is fixed, set this to 'fixed'. If this is set to a float, then the float defines the std dev of a Gaussian prior, with the mean set by the above 'inclination' parameter.
 
 #aRs = 3.0038			# Barros+22 the a/Rs of the system. If this is a white light curve fit, this parameter is fitted for otherwise it is held fixed.
-aRs = 2.912767 # From WL fit
+aRs = 2.946282 # From WL fit
 aRs_prior =  			# the prior to be placed on the a/Rs, if a fit parameter. If a/Rs is fixed, set this to 'fixed'. If left blank, a wide uniform prior is used. If a/Rs is fixed, set this to 'fixed'. If this is set to a float, then the float defines the std dev of a Gaussian prior, with the mean set by the above 'aRs' parameter.
 
-k = 0.1215		# Barros+22 the Rp/Rs of the system. This is just a starting value and is always fitted for.
+#k = 0.1215		# Barros+22 the Rp/Rs of the system. This is just a starting value and is always fitted for.
+k = 0.110438 # From WL fit
 k_prior = 			# the prior to be placed on the Rp/Rs. If left blank, a wide uniform prior is used. If this is set to a float, then the float defines the std dev of a Gaussian prior, with the mean set by the above 'k' parameter.
 
 ecc = 0
@@ -41,7 +42,7 @@ omega_prior = fixed # the prior to be placed on the longitude of periastron. If 
 
 
 #t0 = 0.8444592977466527		# From ipynb4 the time of mid transit in days. If this is a white light curve fit, this parameter is fitted for otherwise it is held fixed.
-t0 = 0.844116 # From WL fit
+t0 = 0.844087 # From WL fit
 t0_prior = # the prior to be placed on the time of mid transit in days, if a fit parameter. If t0 is fixed, set this to 'fixed'. If left blank, a wide uniform prior is used. If this is set to a float, then the float defines the std dev of a Gaussian prior, with the mean set by the above 't0' parameter.
 
 contact1 = 36419		# position of the first contact point in frame numbers. Used to define the out of transit data, if wanting to optimise GP hyperparams to out of transit data and/or renormalising flux to out-of-transit data.
