@@ -2,14 +2,20 @@ import sys
 import os
 #import Tiberius
 import subprocess
+from time import sleep
 
 Tiberius_path = "/".join(sys.argv[0].split("/")[:-1])
 starting_bin = int(sys.argv[1])
 stopping_bin = int(sys.argv[2])
 
+max_processes = 50
 processes = []
+
 for i in range(starting_bin,stopping_bin):
     processes.append(subprocess.Popen(["python", "%sgppm_fit.py" %Tiberius_path, str(i)]))
+    while len(processes) >= max_processes:
+        processes = [p for p in processes if p.poll() is None]
+        sleep(5)
 
 for process in processes:
     process.wait()
