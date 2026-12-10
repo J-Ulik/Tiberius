@@ -9,7 +9,7 @@ stopping_bin = int(sys.argv[2])
 
 processes = []
 for i in range(starting_bin,stopping_bin):
-    processes.append(subprocess.Popen(["python", "%sgppm_fit.py" %Tiberius_path, i]))
+    processes.append(subprocess.Popen(["python", "%sgppm_fit.py" %Tiberius_path, str(i)]))
 
 for process in processes:
     process.wait()
