@@ -51,12 +51,8 @@ def save_LM_results(best_pars,uncertainties,namelist,bin_number,best_model,time,
 
     ndim = len(best_pars)
 
-    if bin_number == 1:
-        new_tab = open('best_fit_parameters.txt','w')
-        diagnostic_tab = open('LM_statistics.txt','w')
-    else:
-        new_tab = open('best_fit_parameters.txt','a')
-        diagnostic_tab = open('LM_statistics.txt','a')
+    new_tab = open('best_fit_parameters.txt','a')
+    diagnostic_tab = open('LM_statistics.txt','a')
 
     fitted_chi2 = best_model.chisq(time,flux,flux_err)
     fitted_reducedChi2 = best_model.reducedChisq(time,flux,flux_err)
@@ -131,20 +127,12 @@ def recover_quartiles_single(samples,namelist,bin_number,verbose=True,save_resul
         namelist_decimal_places["lniL_%s"%(i)] = 2
 
     if save_result:
-        if bin_number == 1:
-            if burn:
-                new_tab = open('burn_parameters.txt','w')
-                # new_tab_2 = open('parameter_modes_burn.txt','w')
-            else:
-                new_tab = open('best_fit_parameters.txt','w')
-                new_tab_2 = open('parameter_modes_prod.txt','w')
+        if burn:
+            new_tab = open('burn_parameters.txt','a')
+            # new_tab_2 = open('parameter_modes_burn.txt','a')
         else:
-            if burn:
-                new_tab = open('burn_parameters.txt','a')
-                # new_tab_2 = open('parameter_modes_burn.txt','a')
-            else:
-                new_tab = open('best_fit_parameters.txt','a')
-                new_tab_2 = open('parameter_modes_prod.txt','a')
+            new_tab = open('best_fit_parameters.txt','a')
+            new_tab_2 = open('parameter_modes_prod.txt','a')
 
     for i in range(ndim):
         par = samples[:,i]
