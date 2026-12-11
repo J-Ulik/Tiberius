@@ -20,7 +20,7 @@ for i in range(starting_bin,stopping_bin):
 for process in processes:
     process.wait()
 
-os.system("python %splot_output.py -s -st -cp"%Tiberius_path)
+os.system("python %splot_output.py -s -st -cp -rebin 1000"%Tiberius_path)
 os.system("python %smodel_table_generator.py"%Tiberius_path)
 try:
     os.system("mkdir tables")
