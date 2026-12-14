@@ -29,7 +29,7 @@ args = parser.parse_args()
 
 
 ### Load in data
-x,y,e,e_r,m,m_in,w,we,completed_bins,nbins = pu.load_completed_bins(start_bin=args.start_bin,end_bin=args.end_bin,mask=args.mask_bins)
+x,y,e,e_r,m,m_in,w,we,completed_bins,nbins,dq = pu.load_completed_bins(start_bin=args.start_bin,end_bin=args.end_bin,mask=args.mask_bins)
 if not args.photon_noise: # if we're not using photon noise uncertainties, then we are using the rescaled error bars as our photometric uncertainties
     e = e_r
 
@@ -119,9 +119,14 @@ for i,model in enumerate(m):
     model_y = model.calc(x[i])
     if model.GP_used:
         mu,std = model.calc_gp_component(x[i],y[i],e[i])
-        residuals.append(y[i] - model_y - mu)
+        part_residuals = y[i] - model_y - mu
     else:
-        residuals.append(y[i]-model_y)
+        part_residuals = y[i]-model_y
+
+    # Rescale residuals back to full size for plotting
+    full_residuals = np.full(len(dq[i]), np.nan)
+    full_residuals[dq[i]] = part_residuals
+    residuals.append(full_residuals)
 
     # calculate ingress duration which sets the upper limit on the number of bins
     if i == 0:

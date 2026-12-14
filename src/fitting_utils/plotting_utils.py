@@ -587,12 +587,12 @@ def rebin(xbins,x,y,e=None,weighted=False,errors_from_rms=False):
                 raise Exception('Cannot compute weighted mean without Falseerrors')
             bin_e_vals = e[digitized == i]
             weights = 1.0/bin_e_vals**2
-            xbin.append( np.sum(weights*bin_x_vals) / np.sum(weights) )
-            ybin.append( np.sum(weights*bin_y_vals) / np.sum(weights) )
+            xbin.append( np.nansum(weights*bin_x_vals) / np.nansum(weights) )
+            ybin.append( np.nansum(weights*bin_y_vals) / np.nansum(weights) )
             if errors_from_rms:
                 ebin.append(np.std(bin_y_vals))
             else:
-                ebin.append( np.sqrt(1.0/np.sum(weights) ) )
+                ebin.append( np.sqrt(1.0/np.nansum(weights) ) )
         else:
             xbin.append(bin_x_vals.mean())
             ybin.append(bin_y_vals.mean())
@@ -603,7 +603,7 @@ def rebin(xbins,x,y,e=None,weighted=False,errors_from_rms=False):
             else:
                 try:
                     bin_e_vals = e[digitized == i]
-                    ebin.append(np.sqrt(np.sum(bin_e_vals**2)) / len(bin_e_vals))
+                    ebin.append(np.sqrt(np.nansum(bin_e_vals**2)) / len(bin_e_vals))
                 except:
                     raise Exception('Must either supply errors, or calculate from rms')
     xbin = np.array(xbin)
@@ -639,7 +639,7 @@ def recover_transmission_spectrum(directory,save_fig=False,plot_fig=True,bin_mas
     input_dict = parseInput(directory+'/fitting_input.txt')
 
     # load in data
-    x,y,e,e_r,m,m_in,w,we,completed_bins,nbins = load_completed_bins(directory,bin_mask)
+    x,y,e,e_r,m,m_in,w,we,completed_bins,nbins,dq = load_completed_bins(directory,bin_mask)
 
     k = []
     k_up = []
@@ -1332,6 +1332,7 @@ def load_completed_bins(directory=".",start_bin=None,end_bin=None,mask=None,retu
     flux_files = np.array(["%s/sigma_clipped_flux_wb%s.pickle"%(directory,str(i).zfill(4)) for i in completed_bins])
     error_files = np.array(["%s/sigma_clipped_error_wb%s.pickle"%(directory,str(i).zfill(4)) for i in completed_bins])
     model_input_files = np.array(["%s/sigma_clipped_model_inputs_wb%s.pickle"%(directory,str(i).zfill(4)) for i in completed_bins])
+    data_quality_files = np.array(["%s/data_quality_flags_wb%s.pickle"%(directory,str(i).zfill(4)) for i in completed_bins])
 
     # For the error, we preferentially used rescaled errors. Either by reduced chi2 for PM fits or by white noise kernel in GP fits.
     rescaled_error_files = np.array(["%s/rescaled_errors_wb%s.pickle"%(directory,str(i).zfill(4)) for i in completed_bins])
@@ -1340,6 +1341,8 @@ def load_completed_bins(directory=".",start_bin=None,end_bin=None,mask=None,retu
     y = [pickle.load(open(i,'rb')) for i in flux_files]
     e = [pickle.load(open(i,'rb')) for i in error_files]
     m_in = [pickle.load(open(i,'rb')) for i in model_input_files]
+    dq = [pickle.load(open(i,'rb')) for i in data_quality_files]
+
     try:
         e_r = [pickle.load(open(i,'rb')) for i in rescaled_error_files]
     except: # we might not have used the rescale error option, so we can't load anything in
@@ -1362,6 +1365,7 @@ def load_completed_bins(directory=".",start_bin=None,end_bin=None,mask=None,retu
         e_r = e_r[mask]
         model_files = model_files[mask]
         m_in = m_in[mask]
+        dq = dq[mask]
         w = w[mask]
         we = w[mask]
 
@@ -1373,13 +1377,14 @@ def load_completed_bins(directory=".",start_bin=None,end_bin=None,mask=None,retu
         e_r = e_r[start_bin:end_bin]
         model_files = model_files[start_bin:end_bin]
         m_in = m_in[start_bin:end_bin]
+        dq = dq[start_bin:end_bin]
         w = w[start_bin:end_bin]
         we = we[start_bin:end_bin]
 
     # Now finally load in model files. Note: this is not converted to an array as doing so loses the object structure and only returns the parameter values.
     m = [pickle.load(open(i,'rb')) for i in model_files]
 
-    return x,y,e,e_r,m,m_in,w,we,completed_bins,nbins
+    return x,y,e,e_r,m,m_in,w,we,completed_bins,nbins,dq
 
 
 def bin_wave_to_R(w,R):

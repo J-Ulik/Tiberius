@@ -14,7 +14,7 @@ parser.add_argument("-off",help='mjd offset to be added to time array',type=floa
 parser.add_argument("-dt_only",help='Use this if only wanting to save the detrended flux and rescaled uncertainties to table',action="store_true")
 args = parser.parse_args()
 
-x,y,e,e_r,m,m_in,w,we,completed_bins,nbins = pu.load_completed_bins(directory=".",start_bin=None,end_bin=None,mask=None,return_index_only=False)
+x,y,e,e_r,m,m_in,w,we,completed_bins,nbins,dq = pu.load_completed_bins(directory=".",start_bin=None,end_bin=None,mask=None,return_index_only=False)
 
 if args.off is None: # automatically load in the time offset
     input_dict = parseInput('fitting_input.txt')
