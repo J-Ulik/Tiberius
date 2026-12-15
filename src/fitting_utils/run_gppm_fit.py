@@ -7,8 +7,8 @@ from time import sleep
 Tiberius_path = "/".join(sys.argv[0].split("/")[:-1])
 starting_bin = int(sys.argv[1])
 stopping_bin = int(sys.argv[2])
+max_processes = int(sys.argv[3])
 
-max_processes = 50
 processes = []
 
 for i in range(starting_bin,stopping_bin):

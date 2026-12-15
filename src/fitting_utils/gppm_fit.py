@@ -688,15 +688,12 @@ if optimise_model or clip_outliers and not median_clip:
                 d[k] = v
 
         ### update photometric uncertainties given best-fit model
-        if clip_outliers:
+        if median_clip:
             print("\nRescaling photometric uncertainties by %.3f to give rChi2 = 1"%np.sqrt(fitted_clip_model.reducedChisq(clipped_time,clipped_flux,clipped_flux_error)))
-            clipped_flux_error = clipped_flux_error*np.sqrt(fitted_clip_model.reducedChisq(clipped_time,clipped_flux,clipped_flux_error))
-            pickle.dump(clipped_flux_error,open('rescaled_errors_wb%s.pickle'%(str(wb+1).zfill(4)),'wb'))
+            rescaled_error = clipped_flux_error*np.sqrt(fitted_clip_model.reducedChisq(clipped_time,clipped_flux,clipped_flux_error))
         else:
             print("\nRescaling photometric uncertainties by %.3f to give rChi2 = 1"%np.sqrt(fitted_clip_model.reducedChisq(time,flux,flux_error)))
-            flux_error = flux_error*np.sqrt(fitted_clip_model.reducedChisq(time,flux,flux_error))
-            pickle.dump(flux_error,open('rescaled_errors_wb%s.pickle'%(str(wb+1).zfill(4)),'wb'))
-
+            rescaled_error = flux_error*np.sqrt(fitted_clip_model.reducedChisq(time,flux,flux_error))
 
     if clip_outliers and not median_clip: # use the above to clip outliers, if we've not already clipped them with the median clipping above
         residuals_1 = flux - fitted_clip_model.calc(time)
@@ -727,6 +724,11 @@ pickle.dump(clipped_time,open('sigma_clipped_time_wb%s.pickle'%(str(wb+1).zfill(
 pickle.dump(clipped_flux_error,open('sigma_clipped_error_wb%s.pickle'%(str(wb+1).zfill(4)),'wb'))
 pickle.dump(clipped_model_input,open('sigma_clipped_model_inputs_wb%s.pickle'%(str(wb+1).zfill(4)),'wb'))
 pickle.dump(keep_idx,open('data_quality_flags_wb%s.pickle'%(str(wb+1).zfill(4)),'wb'))
+
+# Botching the issue of mismatched array lengths (rescaled errors sometimes doesn't get clipped) because I haven't been able to identify the root cause and it's been over a day now
+if len(rescaled_error) > len(clipped_flux_error):
+    rescaled_error = rescaled_error[keep_idx]
+pickle.dump(rescaled_error,open('rescaled_errors_wb%s.pickle'%(str(wb+1).zfill(4)),'wb'))
 
 if clip_outliers:
     print("\n %d data points (%.2f%%) clipped from fit"%(len(time)-len(clipped_time),100*(len(time)-len(clipped_time))/len(time)))
