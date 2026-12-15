@@ -259,10 +259,13 @@ def plot_models(model_list,time,flux_array,error_array,wvl_centre,rebin_data=Non
     for i in range(nbins):
 
         # figure out whether we're using a common time array
-        if len(np.shape(time)) != 1 or isinstance(time,list) or time.shape[0] > 1:
+        try:
+            if len(np.shape(time)) != 1 or isinstance(time,list) or time.shape[0] > 1:
+                t = time[i]
+            else:
+                t = time
+        except ValueError: # Catches inhomogeneous time arrays
             t = time[i]
-        else:
-            t = time
 
         # convert days to hours from mid-transit
         hours = mjd2hours(t,tc)

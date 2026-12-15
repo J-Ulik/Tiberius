@@ -12,7 +12,7 @@ max_processes = int(sys.argv[3])
 processes = []
 
 for i in range(starting_bin,stopping_bin):
-    processes.append(subprocess.Popen(["python", "%sgppm_fit.py" %Tiberius_path, str(i)]))
+    processes.append(subprocess.Popen(["nice", "-n", "19", "python", "%sgppm_fit.py" %Tiberius_path, str(i)]))
     while len(processes) >= max_processes:
         processes = [p for p in processes if p.poll() is None]
         sleep(5)
@@ -20,7 +20,7 @@ for i in range(starting_bin,stopping_bin):
 for process in processes:
     process.wait()
 
-os.system("python %splot_output.py -s -st -cp -rebin 1000"%Tiberius_path)
+os.system("python %splot_output.py -s -st -cp"%Tiberius_path)
 os.system("python %smodel_table_generator.py"%Tiberius_path)
 try:
     os.system("mkdir tables")

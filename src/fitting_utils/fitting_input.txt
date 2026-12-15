@@ -139,4 +139,4 @@ reset_kernel_priors = 0 # a boolean that allows you to reset the priors on the k
 
 ## Plotting
 
-show_plots = 1 # Do you want to plot intermediate plots of the fit outputs? Set to 1 (on) or 0 (off).
+show_plots = 0 # Do you want to plot intermediate plots of the fit outputs? Set to 1 (on) or 0 (off).

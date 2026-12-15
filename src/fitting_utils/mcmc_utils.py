@@ -521,7 +521,7 @@ def advance_chain(sampler,p0,nsteps,burn,save_chain,wavelength_bin):
     sampler - the inputted emcee sampler advanced by nsteps"""
 
     width = 100 # for progress bar
-    highest_prob = 0
+    highest_prob = -np.inf # So that if statement below is always triggered at least once
     print('Progress:') # for progress bar
     for i,(pos, prob, state) in enumerate(sampler.sample(p0,iterations=nsteps,store=True)):
         n = int((width+1) * float(i) / nsteps)
