@@ -688,7 +688,7 @@ if optimise_model or clip_outliers and not median_clip:
                 d[k] = v
 
         ### update photometric uncertainties given best-fit model
-        if median_clip:
+        if clip_outliers:
             print("\nRescaling photometric uncertainties by %.3f to give rChi2 = 1"%np.sqrt(fitted_clip_model.reducedChisq(clipped_time,clipped_flux,clipped_flux_error)))
             clipped_flux_error = clipped_flux_error*np.sqrt(fitted_clip_model.reducedChisq(clipped_time,clipped_flux,clipped_flux_error))
             pickle.dump(clipped_flux_error,open('rescaled_errors_wb%s.pickle'%(str(wb+1).zfill(4)),'wb'))

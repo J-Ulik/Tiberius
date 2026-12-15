@@ -119,14 +119,19 @@ for i,model in enumerate(m):
     model_y = model.calc(x[i])
     if model.GP_used:
         mu,std = model.calc_gp_component(x[i],y[i],e[i])
-        part_residuals = y[i] - model_y - mu
+        residuals.append(y[i] - model_y - mu)
     else:
-        part_residuals = y[i]-model_y
+        residuals.append(y[i]-model_y)
 
-    # Rescale residuals back to full size for plotting
-    full_residuals = np.full(len(dq[i]), np.nan)
-    full_residuals[dq[i]] = part_residuals
-    residuals.append(full_residuals)
+    # Using residual arrays blown up for plotting
+    # if model.GP_used:
+    #     mu,std = model.calc_gp_component(x[i],y[i],e[i])
+    #     part_residuals = y[i] - model_y - mu
+    # else:
+    #     part_residuals = y[i]-model_y
+    # full_residuals = np.full(len(dq[i]), np.nan)
+    # full_residuals[dq[i]] = part_residuals
+    # residuals.append(full_residuals)
 
     # calculate ingress duration which sets the upper limit on the number of bins
     if i == 0:
@@ -182,7 +187,7 @@ for i,model in enumerate(m):
 
         print("Contact 1 = %d; Contact 2 = %d; Contact 3 = %d; Contact 4 = %d"%(contact1,contact2,contact3,contact4))
 
-residuals = np.atleast_1d(np.array(residuals))
+# residuals = np.atleast_1d(np.array(residuals))
 
 if nbins == 1:
     ncols = 1
