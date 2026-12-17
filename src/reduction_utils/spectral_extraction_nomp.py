@@ -1778,5 +1778,5 @@ def resample_frame(data,oversampling=10,xmin=0,verbose=False):
 
     return data_resampled
 
-output_dir = "../../../data/reduction"+input("Enter reduction number: ")+"/"
+output_dir = "../../../data_WASP39_ACAM/reduction"+input("Enter reduction number: ")+"/"
 main(input_file=output_dir+"extraction_input.txt")
