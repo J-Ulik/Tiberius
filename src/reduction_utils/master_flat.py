@@ -421,11 +421,11 @@ def pixel_mask_medfilt(frame,save):
 
     good_pixels = []
 
-    cut_off = 5
+    cut_off = 100
     for i,row in enumerate(frame):
         MF = median_filter(row,5)
         residuals = row-MF
-        good_pixels.append(((residuals >= -10*mad(residuals,scale='normal')) & (residuals <= 10*mad(residuals,scale='normal'))))
+        good_pixels.append(((residuals >= -cut_off*mad(residuals,scale='normal')) & (residuals <= cut_off*mad(residuals,scale='normal'))))
 
     good_pixels = np.array(good_pixels)
     bad_pixels = ~good_pixels
