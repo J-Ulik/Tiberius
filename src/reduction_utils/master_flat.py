@@ -20,6 +20,7 @@ parser.add_argument('-b','--bias_frame',help="""Define the bias frame.""")
 parser.add_argument('-inst','--instrument',help="""Define the instrument used, either EFOSC or ACAM""")
 parser.add_argument('-c','--clobber',help="""Need this argument to save resulting fits file, default = False""",action='store_true')
 parser.add_argument('-s','--saturation_limit',help="""Use this to exclude frames with counts above a satruation threshold. Default is 55000""",type=int,default=55000)
+parser.add_argument('-e','--eyeball',help="""Use this argument to specify whether bias frames are to be eyeballed - sorting into good and bad frames.""",action='store_true')
 args = parser.parse_args()
 
 if args.instrument != 'EFOSC' and args.instrument != 'ACAM':
@@ -40,12 +41,16 @@ if args.instrument == 'ACAM':
 def bias_subtraction(master_bias,data):
     return data - master_bias
 
-def combine_flats_1window(flats_list,master_bias,instrument,sat_limit,verbose=False):
+def combine_flats_1window(flats_list,master_bias,instrument,sat_limit,verbose=False, eyeball=False):
 
     flat_data = []
 
-    if verbose:
+    if verbose or eyeball:
         plt.figure()
+
+        if eyeball:
+            good_frames = []
+            bad_frames = []
 
     for f in flats_list:
 
@@ -62,7 +67,7 @@ def combine_flats_1window(flats_list,master_bias,instrument,sat_limit,verbose=Fa
         else:
             print('--- ingoring potentially saturated frame')
 
-        if verbose:
+        if verbose or eyeball:
 
             vmin,vmax = np.nanpercentile(data_frame,[10,90])
             plt.imshow(data_frame,vmin=vmin,vmax=vmax,cmap='hot')
@@ -70,9 +75,42 @@ def combine_flats_1window(flats_list,master_bias,instrument,sat_limit,verbose=Fa
             plt.ylabel("Y pixel")
             plt.colorbar()
             plt.show(block=False)
-            plt.pause(0.5)
-            plt.clf()
+
+            if eyeball: # plot each frame and have user select what is good and bad. NEEDS IMPLEMENTING FOR 2 WINDOWS.
+                plt.pause(0.5)
+                plt.clf()
+                while True:
+
+                    frame_quality = input("good/bad? [g/b]: ")
+                    if frame_quality == 'g':
+                        good_frames.append(f)
+                        break
+                    if frame_quality == 'b':
+                        bad_frames.append(f)
+                        break
+
+                    print("you have made an invalid choice, try again.")
+
+            else:
+                plt.pause(1.0)
+                plt.clf()
+
         i.close()
+
+    if eyeball:
+        good_list = open(flats_list+'_GOOD','w')
+        bad_list = open(flats_list+'_BAD','w')
+
+        for g in good_frames:
+            good_list.write("%s \n"%(g))
+
+        for b in bad_frames:
+            bad_list.write("%s \n"%(b))
+
+        good_list.close()
+        bad_list.close()
+
+        raise SystemExit()
 
     flat_data = np.array(flat_data)
 
@@ -448,7 +486,7 @@ def pixel_mask_medfilt(frame,save):
 
 
 if nwin == 1:
-    f = combine_flats_1window(flats_files,master_bias_data,args.instrument,args.saturation_limit,args.verbose)
+    f = combine_flats_1window(flats_files,master_bias_data,args.instrument,args.saturation_limit,args.verbose,args.eyeball)
 else:
     f = combine_flats_2windows(flats_files,master_bias_data,args.saturation_limit,args.verbose)
 

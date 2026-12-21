@@ -41,9 +41,9 @@ def combine_biases_1window(bias_list,instrument,verbose=False,eyeball=False):
     if verbose or eyeball:
         plt.figure()
 
-    if eyeball:
-        good_frames = []
-        bad_frames = []
+        if eyeball:
+            good_frames = []
+            bad_frames = []
 
     for n,f in enumerate(bias_files):
 
